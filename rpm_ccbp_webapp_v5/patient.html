@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Patient Portal · RPM Health Monitor</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="js/parseCsv.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="logo-pill">RPM</div>
+        <div>
+          <div class="brand-text-main">RPM Health</div>
+          <div class="brand-text-sub">Monitoring Demo</div>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="nav-item"><span class="icon">📊</span><span>Dashboard</span></a>
+        <a href="doctor.html" class="nav-item"><span class="icon">🩺</span><span>Doctor Portal</span></a>
+        <a href="patient.html" class="nav-item active"><span class="icon">📈</span><span>Patient Portal</span></a>
+        <a href="chatbot.html" class="nav-item"><span class="icon">🤖</span><span>Health Assistant</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="text-btn" onclick="location.href='index.html'">← Back to landing</button>
+      </div>
+    </aside>
+    <main class="main">
+
+      <header class="main-header">
+        <div>
+          <div class="main-header-title">Patient Portal</div>
+          <div class="main-header-sub">Review your own vitals over time.</div>
+        </div>
+        
+      </header>
+
+      <section class="card">
+        <div class="card-header">
+          <h2>Find My Records</h2>
+          <p>Enter your Patient ID or arrive here from the login page.</p>
+        </div>
+        <div>
+          <label for="patientIdInput">Patient ID</label>
+          <input id="patientIdInput" type="number" placeholder="e.g. 8270" />
+          <div class="button-row">
+            <button id="patientSearchBtn" class="primary-btn">View My Health</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="patientSummary" class="card hidden">
+        <div class="card-header">
+          <h2>Latest Reading</h2>
+          <p>Snapshot from the most recent record in the dataset.</p>
+        </div>
+        <div id="patientInfo" class="info-grid"></div>
+      </section>
+
+      <section id="patientCharts" class="grid-2 hidden">
+        <div class="card">
+          <div class="card-header">
+            <h2>Blood Pressure Trend</h2>
+            <button class="icon-btn" data-speak="bp">🔊 Explain this</button>
+          </div>
+          <div class="chart-panel">
+            <canvas id="patientBPChart"></canvas>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <h2>Heart Rate Trend</h2>
+            <button class="icon-btn" data-speak="hr">🔊 Explain this</button>
+          </div>
+          <div class="chart-panel">
+            <canvas id="patientHRChart"></canvas>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <h2>Temperature Trend</h2>
+            <button class="icon-btn" data-speak="temp">🔊 Explain this</button>
+          </div>
+          <div class="chart-panel">
+            <canvas id="patientTempChart"></canvas>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <h2>Device Battery Trend</h2>
+            <button class="icon-btn" data-speak="battery">🔊 Explain this</button>
+          </div>
+          <div class="chart-panel">
+            <canvas id="patientBatteryChart"></canvas>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+  <script src="js/patient.js"></script>
+</body>
+</html>

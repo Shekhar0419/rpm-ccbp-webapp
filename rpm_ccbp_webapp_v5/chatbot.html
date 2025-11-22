@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Health Assistant · RPM Health Monitor</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="js/parseCsv.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="logo-pill">RPM</div>
+        <div>
+          <div class="brand-text-main">RPM Health</div>
+          <div class="brand-text-sub">Monitoring Demo</div>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="nav-item"><span class="icon">📊</span><span>Dashboard</span></a>
+        <a href="doctor.html" class="nav-item"><span class="icon">🩺</span><span>Doctor Portal</span></a>
+        <a href="patient.html" class="nav-item"><span class="icon">📈</span><span>Patient Portal</span></a>
+        <a href="chatbot.html" class="nav-item active"><span class="icon">🤖</span><span>Health Assistant</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="text-btn" onclick="location.href='index.html'">← Back to landing</button>
+      </div>
+    </aside>
+    <main class="main">
+
+      <header class="main-header">
+        <div>
+          <div class="main-header-title">Health Assistant</div>
+          <div class="main-header-sub">
+            Lightweight educational assistant about mild, common symptoms.
+          </div>
+        </div>
+        <div class="pill">Cannot diagnose or prescribe · For general information only</div>
+      </header>
+
+      <section class="card">
+        <div class="card-header">
+          <h2>Chat</h2>
+          <p>Ask about mild issues such as headache, low‑grade fever, minor rash, or muscle aches.</p>
+        </div>
+        <div id="chatWindow" class="chat-window">
+          <div class="bot-msg">
+            Hi, I'm your RPM health assistant. I can share general self‑care information for minor symptoms,
+            but I can't diagnose conditions or recommend specific tablets. For anything serious, please speak
+            with a clinician.
+          </div>
+        </div>
+        <div class="chat-input-row">
+          <input id="chatInput" type="text" placeholder="Example: I have a mild headache..." />
+          <button id="chatSendBtn" class="primary-btn">Send</button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+  <script src="js/chatbot.js"></script>
+</body>
+</html>

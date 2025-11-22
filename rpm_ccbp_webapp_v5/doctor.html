@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Doctor Portal · RPM Health Monitor</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="js/parseCsv.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="logo-pill">RPM</div>
+        <div>
+          <div class="brand-text-main">RPM Health</div>
+          
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="nav-item"><span class="icon">📊</span><span>Dashboard</span></a>
+        <a href="doctor.html" class="nav-item active"><span class="icon">🩺</span><span>Doctor Portal</span></a>
+        <a href="patient.html" class="nav-item"><span class="icon">📈</span><span>Patient Portal</span></a>
+        <a href="chatbot.html" class="nav-item"><span class="icon">🤖</span><span>Health Assistant</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="text-btn" onclick="location.href='index.html'">← Back to landing</button>
+      </div>
+    </aside>
+    <main class="main">
+
+      <header class="main-header">
+        <div>
+          <div class="main-header-title">Doctor Portal</div>
+          <div class="main-header-sub">Select a patient to drill into their vitals and patterns.</div>
+        </div>
+        
+      </header>
+
+      <section class="doctor-layout">
+        <aside class="card">
+          <div class="card-header">
+            <h2>Patients</h2>
+            <p>Select a Patient ID from the list.</p>
+          </div>
+          <ul id="patientList" class="patient-list"></ul>
+        </aside>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <section id="docPatientSummary" class="card hidden">
+            <div class="card-header">
+              <h2>Patient Data</h2>
+              <p>Most recent reading for the selected patient.</p>
+            </div>
+            <div id="docPatientInfo" class="info-grid"></div>
+          </section>
+          <section id="docCharts" class="grid-2 hidden">
+            <div class="card">
+              <div class="card-header">
+                <h2>Blood Pressure Trend</h2>
+              </div>
+              <div class="chart-panel">
+                <canvas id="docBPChart"></canvas>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <h2>Heart Rate Trend</h2>
+              </div>
+              <div class="chart-panel">
+                <canvas id="docHRChart"></canvas>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <h2>Temperature Trend</h2>
+              </div>
+              <div class="chart-panel">
+                <canvas id="docTempChart"></canvas>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <h2>Device Battery Trend</h2>
+              </div>
+              <div class="chart-panel">
+                <canvas id="docBatteryChart"></canvas>
+              </div>
+            </div>
+          </section>
+          <section id="docRecommendations" class="card hidden">
+            <div class="card-header">
+              <h2>Notes</h2>
+            </div>
+            <ul id="docSuggestions" style="font-size:0.8rem;"></ul>
+          </section>
+        </div>
+      </section>
+
+    </main>
+  </div>
+  <script src="js/doctor.js"></script>
+</body>
+</html>

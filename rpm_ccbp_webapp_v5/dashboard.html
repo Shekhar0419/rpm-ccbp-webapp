@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Dashboard · RPM Health Monitor</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="js/parseCsv.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="logo-pill">RPM</div>
+        <div>
+          <div class="brand-text-main">RPM Health</div>
+          <div class="brand-text-sub">Monitoring Demo</div>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="nav-item active"><span class="icon">📊</span><span>Dashboard</span></a>
+        <a href="doctor.html" class="nav-item"><span class="icon">🩺</span><span>Doctor Portal</span></a>
+        <a href="patient.html" class="nav-item"><span class="icon">📈</span><span>Patient Portal</span></a>
+        <a href="chatbot.html" class="nav-item"><span class="icon">🤖</span><span>Health Assistant</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="text-btn" onclick="location.href='index.html'">← Back to landing</button>
+      </div>
+    </aside>
+    <main class="main">
+
+      <header class="main-header">
+        <div>
+          <div class="main-header-title">Dashboard Overview</div>
+          <div class="main-header-sub">High-level metrics across all monitored patients.</div>
+        </div>
+        
+      </header>
+
+      <section class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-label">Avg Systolic BP</div>
+          <div class="kpi-value" id="kpiAvgSys">--</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Avg Heart Rate</div>
+          <div class="kpi-value" id="kpiAvgHR">--</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Active Patients</div>
+          <div class="kpi-value" id="kpiActivePatients">--</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Unhealthy Readings</div>
+          <div class="kpi-value" id="kpiUnhealthy">--</div>
+        </div>
+      </section>
+
+      <section class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <h2>BP Trend (All Patients)</h2>
+            <p>Last 150 readings from the CSV file.</p>
+          </div>
+          <div class="chart-panel">
+            <canvas id="bpTrendChart"></canvas>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <h2>Health Status Distribution</h2>
+            <p>Target labels from the dataset.</p>
+          </div>
+          <div class="chart-panel">
+            <canvas id="statusPieChart"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <h2>Recent Patient Snapshot</h2>
+          <p>Sample of recent readings for discussion.</p>
+        </div>
+        <table id="patientsTable">
+          <thead>
+            <tr>
+              <th>Patient ID</th>
+              <th>Timestamp</th>
+              <th>Temp (°C)</th>
+              <th>Systolic</th>
+              <th>Diastolic</th>
+              <th>Heart Rate</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+
+    </main>
+  </div>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

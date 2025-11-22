@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Patient Login · RPM Health Monitor</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="landing-shell">
+    <section class="landing-card" style="max-width:640px;">
+      <div>
+        <div class="app-title-xl">Patient Portal Login</div>
+        <p class="app-subtitle">
+          Enter the Patient ID found in the synthetic CSV dataset to see trends.
+        </p>
+        <div class="landing-grid">
+          <div>
+            <label for="patientIdLogin">Patient ID</label>
+            <input id="patientIdLogin" type="number" placeholder="e.g. 8270" />
+          </div>
+          <div class="button-row">
+            <button id="patientLoginBtn" class="primary-btn">View My Portal</button>
+          </div>
+          <p class="muted" style="font-size:0.8rem;">
+            This portal uses course-generated data only and has no connection to real devices.
+          </p>
+          <button class="text-btn" onclick="location.href='index.html'">← Back to landing</button>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script src="js/patient-login.js"></script>
+</body>
+</html>
